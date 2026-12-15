@@ -1,1 +1,245 @@
-{"funds":[{"benchmark":"MSCI オール・カントリー・ワールド・インデックス（配当込み、円換算ベース）","category":"全世界株式","code":"0331418A","company":"三菱UFJアセットマネジメント","data_source":{"format":"generic_csv","type":"csv_url","url":null},"fee_note":"以内（受益者還元型・段階料率）","inception_date":"2018-10-31","mileage_rate_pct":0.0175,"name":"eMAXIS Slim 全世界株式（オール・カントリー）","trust_fee_pct":0.05775},{"benchmark":"FTSE グローバル・オールキャップ・インデックス（配当込み、円換算ベース）","category":"全世界株式","code":"8931217C","company":"SBIアセットマネジメント","data_source":{"format":"generic_csv","type":"csv_url","url":null},"fee_note":"程度（投資対象ファンド費用を含む実質負担。本体0.0682%）","inception_date":"2017-12-06","mileage_rate_pct":0.022,"name":"SBI・全世界株式インデックス・ファンド","trust_fee_pct":0.1022},{"benchmark":"MSCI オール・カントリー・ワールド・インデックス（配当込み、円換算ベース）","category":"全世界株式","code":"47312197","company":"アセットマネジメントOne","data_source":{"format":"generic_csv","type":"csv_url","url":null},"fee_note":"以内","inception_date":"2019-07-22","mileage_rate_pct":0.05,"name":"たわらノーロード 全世界株式","trust_fee_pct":0.10989},{"benchmark":"S&P500指数（配当込み、円換算ベース）","category":"米国株式","code":"03311187","company":"三菱UFJアセットマネジメント","data_source":{"format":"generic_csv","type":"csv_url","url":null},"fee_note":"以内（受益者還元型・段階料率）","inception_date":"2018-07-03","mileage_rate_pct":0.028,"name":"eMAXIS Slim 米国株式（S&P500）","trust_fee_pct":0.0814},{"benchmark":"S&P500指数（円換算ベース）","category":"米国株式","code":"89311199","company":"SBIアセットマネジメント","data_source":{"format":"generic_csv","type":"csv_url","url":null},"fee_note":"程度（投資先ETF費用を含む実質負担。本体0.0638%）","inception_date":"2019-09-26","mileage_rate_pct":0.022,"name":"SBI・V・S&P500インデックス・ファンド","trust_fee_pct":0.0938},{"benchmark":"CRSP USトータル・マーケット・インデックス（配当込み、円換算ベース）","category":"米国株式","code":"89311216","company":"SBIアセットマネジメント","data_source":{"format":"generic_csv","type":"csv_url","url":null},"fee_note":"程度（投資先ETF費用を含む実質負担。本体0.0638%）","inception_date":"2021-06-29","mileage_rate_pct":0.022,"name":"SBI・V・全米株式インデックス・ファンド","trust_fee_pct":0.0938},{"benchmark":"S&P500指数（配当込み、円換算ベース）","category":"米国株式","code":"55314241","company":"ステート・ストリート・グローバル・アドバイザーズ","data_source":{"format":"generic_csv","type":"csv_url","url":null},"fee_note":"","inception_date":"2024-01-11","mileage_rate_pct":0.025,"name":"ステート・ストリートS&P500インデックス・オープン","trust_fee_pct":0.0748},{"benchmark":"MSCI コクサイ・インデックス（配当込み、円換算ベース）","category":"先進国株式","code":"03319172","company":"三菱UFJアセットマネジメント","data_source":{"format":"generic_csv","type":"csv_url","url":null},"fee_note":"以内（受益者還元型・段階料率）","inception_date":"2017-02-27","mileage_rate_pct":0.0349,"name":"eMAXIS Slim 先進国株式インデックス（除く日本）","trust_fee_pct":0.0899},{"benchmark":"MSCI コクサイ・インデックス（配当込み、円換算ベース）","category":"先進国株式","code":"2931113C","company":"ニッセイアセットマネジメント","data_source":{"format":"generic_csv","type":"csv_url","url":null},"fee_note":"以内","inception_date":"2013-12-10","mileage_rate_pct":0.0351,"name":"ニッセイ外国株式インデックスファンド＜購入・換金手数料なし＞","trust_fee_pct":0.0899},{"benchmark":"TOPIX（配当込み）","category":"国内株式","code":"03317172","company":"三菱UFJアセットマネジメント","data_source":{"format":"generic_csv","type":"csv_url","url":null},"fee_note":"以内（受益者還元型・段階料率）","inception_date":"2017-02-27","mileage_rate_pct":0.05,"name":"eMAXIS Slim 国内株式（TOPIX）","trust_fee_pct":0.143},{"benchmark":"日経平均トータルリターン・インデックス","category":"国内株式","code":"89311237","company":"SBIアセットマネジメント","data_source":{"format":"generic_csv","type":"csv_url","url":null},"fee_note":"程度（投資先ETF費用を含む実質負担。本体0.0638%）","inception_date":"2023-07-12","mileage_rate_pct":0.022,"name":"SBI・iシェアーズ・日経225インデックス・ファンド","trust_fee_pct":0.1133},{"benchmark":"MSCI エマージング・マーケット・インデックス（配当込み、円換算ベース）","category":"新興国株式","code":"0331C177","company":"三菱UFJアセットマネジメント","data_source":{"format":"generic_csv","type":"csv_url","url":null},"fee_note":"以内（受益者還元型・段階料率）","inception_date":"2017-07-31","mileage_rate_pct":0.05,"name":"eMAXIS Slim 新興国株式インデックス","trust_fee_pct":0.1518},{"benchmark":"複合ベンチマーク（国内外の株式・債券・REIT各指数を均等配分）","category":"バランス型","code":"03312175","company":"三菱UFJアセットマネジメント","data_source":{"format":"generic_csv","type":"csv_url","url":null},"fee_note":"以内（受益者還元型・段階料率）","inception_date":"2017-05-09","mileage_rate_pct":0.05,"name":"eMAXIS Slim バランス（8資産均等型）","trust_fee_pct":0.143},{"benchmark":"複合ベンチマーク（TOPIX／NOMURA-BPI総合／MSCIコクサイ／FTSE世界国債インデックス）","category":"バランス型","code":"29313158","company":"ニッセイアセットマネジメント","data_source":{"format":"generic_csv","type":"csv_url","url":null},"fee_note":"以内","inception_date":"2015-08-27","mileage_rate_pct":0.05,"name":"ニッセイ・インデックスバランスファンド（4資産均等型）＜購入・換金手数料なし＞","trust_fee_pct":0.154}],"notes":"信託報酬は年率・税込%。ファンド・オブ・ファンズ型は投資対象ファンド費用を含む実質負担の目安を trust_fee_pct に入れ、fee_note に内訳を記す。受益者還元型は上限料率。投信マイレージ付与率は月間平均保有金額1,000万円未満の場合（2026/12/11時点、SBI証券公表）。出典は data/SOURCES.md を参照。","schema_version":1,"updated_at":"2026-12-15"}
+{
+  "funds": [
+    {
+      "benchmark": "MSCI オール・カントリー・ワールド・インデックス（配当込み、円換算ベース）",
+      "category": "全世界株式",
+      "code": "0331418A",
+      "company": "三菱UFJアセットマネジメント",
+      "data_source": {
+        "format": "mufg_api",
+        "type": "api",
+        "url": "https://developer.am.mufg.jp/fund_information_latest/association_fund_cd/0331418A",
+        "source_name": "三菱UFJアセットマネジメント ファンド情報API"
+      },
+      "fee_note": "以内（受益者還元型・段階料率）",
+      "inception_date": "2018-10-31",
+      "mileage_rate_pct": 0.0175,
+      "name": "eMAXIS Slim 全世界株式（オール・カントリー）",
+      "trust_fee_pct": 0.05775
+    },
+    {
+      "benchmark": "FTSE グローバル・オールキャップ・インデックス（配当込み、円換算ベース）",
+      "category": "全世界株式",
+      "code": "8931217C",
+      "company": "SBIアセットマネジメント",
+      "data_source": {
+        "format": "generic_csv",
+        "type": "csv_url",
+        "url": null,
+        "note": "自動取得・公開再配布が規約上可能な公式ソースを確認できなかったため未設定（data/SOURCES.md参照）。手動CSV取込は可能。"
+      },
+      "fee_note": "程度（投資対象ファンド費用を含む実質負担。本体0.0682%）",
+      "inception_date": "2017-12-06",
+      "mileage_rate_pct": 0.022,
+      "name": "SBI・全世界株式インデックス・ファンド",
+      "trust_fee_pct": 0.1022
+    },
+    {
+      "benchmark": "MSCI オール・カントリー・ワールド・インデックス（配当込み、円換算ベース）",
+      "category": "全世界株式",
+      "code": "47312197",
+      "company": "アセットマネジメントOne",
+      "data_source": {
+        "format": "generic_csv",
+        "type": "csv_url",
+        "url": null,
+        "note": "自動取得・公開再配布が規約上可能な公式ソースを確認できなかったため未設定（data/SOURCES.md参照）。手動CSV取込は可能。"
+      },
+      "fee_note": "以内",
+      "inception_date": "2019-07-22",
+      "mileage_rate_pct": 0.05,
+      "name": "たわらノーロード 全世界株式",
+      "trust_fee_pct": 0.10989
+    },
+    {
+      "benchmark": "S&P500指数（配当込み、円換算ベース）",
+      "category": "米国株式",
+      "code": "03311187",
+      "company": "三菱UFJアセットマネジメント",
+      "data_source": {
+        "format": "mufg_api",
+        "type": "api",
+        "url": "https://developer.am.mufg.jp/fund_information_latest/association_fund_cd/03311187",
+        "source_name": "三菱UFJアセットマネジメント ファンド情報API"
+      },
+      "fee_note": "以内（受益者還元型・段階料率）",
+      "inception_date": "2018-07-03",
+      "mileage_rate_pct": 0.028,
+      "name": "eMAXIS Slim 米国株式（S&P500）",
+      "trust_fee_pct": 0.0814
+    },
+    {
+      "benchmark": "S&P500指数（円換算ベース）",
+      "category": "米国株式",
+      "code": "89311199",
+      "company": "SBIアセットマネジメント",
+      "data_source": {
+        "format": "generic_csv",
+        "type": "csv_url",
+        "url": null,
+        "note": "自動取得・公開再配布が規約上可能な公式ソースを確認できなかったため未設定（data/SOURCES.md参照）。手動CSV取込は可能。"
+      },
+      "fee_note": "程度（投資先ETF費用を含む実質負担。本体0.0638%）",
+      "inception_date": "2019-09-26",
+      "mileage_rate_pct": 0.022,
+      "name": "SBI・V・S&P500インデックス・ファンド",
+      "trust_fee_pct": 0.0938
+    },
+    {
+      "benchmark": "CRSP USトータル・マーケット・インデックス（配当込み、円換算ベース）",
+      "category": "米国株式",
+      "code": "89311216",
+      "company": "SBIアセットマネジメント",
+      "data_source": {
+        "format": "generic_csv",
+        "type": "csv_url",
+        "url": null,
+        "note": "自動取得・公開再配布が規約上可能な公式ソースを確認できなかったため未設定（data/SOURCES.md参照）。手動CSV取込は可能。"
+      },
+      "fee_note": "程度（投資先ETF費用を含む実質負担。本体0.0638%）",
+      "inception_date": "2021-06-29",
+      "mileage_rate_pct": 0.022,
+      "name": "SBI・V・全米株式インデックス・ファンド",
+      "trust_fee_pct": 0.0938
+    },
+    {
+      "benchmark": "S&P500指数（配当込み、円換算ベース）",
+      "category": "米国株式",
+      "code": "55314241",
+      "company": "ステート・ストリート・グローバル・アドバイザーズ",
+      "data_source": {
+        "format": "generic_csv",
+        "type": "csv_url",
+        "url": null,
+        "note": "自動取得・公開再配布が規約上可能な公式ソースを確認できなかったため未設定（data/SOURCES.md参照）。手動CSV取込は可能。"
+      },
+      "fee_note": "",
+      "inception_date": "2024-01-11",
+      "mileage_rate_pct": 0.025,
+      "name": "ステート・ストリートS&P500インデックス・オープン",
+      "trust_fee_pct": 0.0748
+    },
+    {
+      "benchmark": "MSCI コクサイ・インデックス（配当込み、円換算ベース）",
+      "category": "先進国株式",
+      "code": "03319172",
+      "company": "三菱UFJアセットマネジメント",
+      "data_source": {
+        "format": "mufg_api",
+        "type": "api",
+        "url": "https://developer.am.mufg.jp/fund_information_latest/association_fund_cd/03319172",
+        "source_name": "三菱UFJアセットマネジメント ファンド情報API"
+      },
+      "fee_note": "以内（受益者還元型・段階料率）",
+      "inception_date": "2017-02-27",
+      "mileage_rate_pct": 0.0349,
+      "name": "eMAXIS Slim 先進国株式インデックス（除く日本）",
+      "trust_fee_pct": 0.0899
+    },
+    {
+      "benchmark": "MSCI コクサイ・インデックス（配当込み、円換算ベース）",
+      "category": "先進国株式",
+      "code": "2931113C",
+      "company": "ニッセイアセットマネジメント",
+      "data_source": {
+        "format": "generic_csv",
+        "type": "csv_url",
+        "url": null,
+        "note": "自動取得・公開再配布が規約上可能な公式ソースを確認できなかったため未設定（data/SOURCES.md参照）。手動CSV取込は可能。"
+      },
+      "fee_note": "以内",
+      "inception_date": "2013-12-10",
+      "mileage_rate_pct": 0.0351,
+      "name": "ニッセイ外国株式インデックスファンド＜購入・換金手数料なし＞",
+      "trust_fee_pct": 0.0899
+    },
+    {
+      "benchmark": "TOPIX（配当込み）",
+      "category": "国内株式",
+      "code": "03317172",
+      "company": "三菱UFJアセットマネジメント",
+      "data_source": {
+        "format": "mufg_api",
+        "type": "api",
+        "url": "https://developer.am.mufg.jp/fund_information_latest/association_fund_cd/03317172",
+        "source_name": "三菱UFJアセットマネジメント ファンド情報API"
+      },
+      "fee_note": "以内（受益者還元型・段階料率）",
+      "inception_date": "2017-02-27",
+      "mileage_rate_pct": 0.05,
+      "name": "eMAXIS Slim 国内株式（TOPIX）",
+      "trust_fee_pct": 0.143
+    },
+    {
+      "benchmark": "日経平均トータルリターン・インデックス",
+      "category": "国内株式",
+      "code": "89311237",
+      "company": "SBIアセットマネジメント",
+      "data_source": {
+        "format": "generic_csv",
+        "type": "csv_url",
+        "url": null,
+        "note": "自動取得・公開再配布が規約上可能な公式ソースを確認できなかったため未設定（data/SOURCES.md参照）。手動CSV取込は可能。"
+      },
+      "fee_note": "程度（投資先ETF費用を含む実質負担。本体0.0638%）",
+      "inception_date": "2023-07-12",
+      "mileage_rate_pct": 0.022,
+      "name": "SBI・iシェアーズ・日経225インデックス・ファンド",
+      "trust_fee_pct": 0.1133
+    },
+    {
+      "benchmark": "MSCI エマージング・マーケット・インデックス（配当込み、円換算ベース）",
+      "category": "新興国株式",
+      "code": "0331C177",
+      "company": "三菱UFJアセットマネジメント",
+      "data_source": {
+        "format": "mufg_api",
+        "type": "api",
+        "url": "https://developer.am.mufg.jp/fund_information_latest/association_fund_cd/0331C177",
+        "source_name": "三菱UFJアセットマネジメント ファンド情報API"
+      },
+      "fee_note": "以内（受益者還元型・段階料率）",
+      "inception_date": "2017-07-31",
+      "mileage_rate_pct": 0.05,
+      "name": "eMAXIS Slim 新興国株式インデックス",
+      "trust_fee_pct": 0.1518
+    },
+    {
+      "benchmark": "複合ベンチマーク（国内外の株式・債券・REIT各指数を均等配分）",
+      "category": "バランス型",
+      "code": "03312175",
+      "company": "三菱UFJアセットマネジメント",
+      "data_source": {
+        "format": "mufg_api",
+        "type": "api",
+        "url": "https://developer.am.mufg.jp/fund_information_latest/association_fund_cd/03312175",
+        "source_name": "三菱UFJアセットマネジメント ファンド情報API"
+      },
+      "fee_note": "以内（受益者還元型・段階料率）",
+      "inception_date": "2017-05-09",
+      "mileage_rate_pct": 0.05,
+      "name": "eMAXIS Slim バランス（8資産均等型）",
+      "trust_fee_pct": 0.143
+    },
+    {
+      "benchmark": "複合ベンチマーク（TOPIX／NOMURA-BPI総合／MSCIコクサイ／FTSE世界国債インデックス）",
+      "category": "バランス型",
+      "code": "29313158",
+      "company": "ニッセイアセットマネジメント",
+      "data_source": {
+        "format": "generic_csv",
+        "type": "csv_url",
+        "url": null,
+        "note": "自動取得・公開再配布が規約上可能な公式ソースを確認できなかったため未設定（data/SOURCES.md参照）。手動CSV取込は可能。"
+      },
+      "fee_note": "以内",
+      "inception_date": "2015-08-27",
+      "mileage_rate_pct": 0.05,
+      "name": "ニッセイ・インデックスバランスファンド（4資産均等型）＜購入・換金手数料なし＞",
+      "trust_fee_pct": 0.154
+    }
+  ],
+  "notes": "信託報酬は年率・税込%。ファンド・オブ・ファンズ型は投資対象ファンド費用を含む実質負担の目安を trust_fee_pct に入れ、fee_note に内訳を記す。受益者還元型は上限料率。投信マイレージ付与率は月間平均保有金額1,000万円未満の場合（2026/12/11時点、SBI証券公表）。出典は data/SOURCES.md を参照。",
+  "schema_version": 1,
+  "updated_at": "2026-12-15"
+}

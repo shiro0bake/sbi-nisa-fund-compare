@@ -70,6 +70,8 @@ function renderStatus(status, history) {
   const message = status && status.message ? "／" + status.message : "";
   bar.textContent = `最終更新（最終成功）: ${lastSuccess}　更新ステータス: ${statusText}${message}`;
   $("#sample-banner").hidden = !state.isSample;
+  const dataNote = $("#data-note");
+  if (dataNote) dataNote.hidden = state.isSample;
 }
 
 function categories() {

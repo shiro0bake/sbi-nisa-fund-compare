@@ -3,19 +3,30 @@
 
 設計方針:
 - 証券会社ページのスクレイピングは行わない。data/funds_master.json の
-  各ファンド data_source.url に、投資信託協会や運用会社が公式に公開する
-  CSV 等の URL を設定した場合のみ取得する（規約・利用条件は設定者が確認）。
-- 汎用CSV形式: code,date,nav,aum_oku（日本語ヘッダー可、code 列は省略可。
-  省略時はそのファンドのデータとして扱う）。aum_oku は億円単位・省略可。
+  各ファンド data_source に設定された取得先からのみ取得する。
+  採用ソースと規約判断は data/SOURCES.md を参照。
+- 対応形式:
+  - mufg_api: 三菱UFJアセットマネジメント「ファンド情報API」
+    （自社サイトへの組み込みを公式用途とする公開API。認証不要）。
+    url は最新ファンド情報（指定ファンド）のエンドポイント。
+    基準価額は分配金再投資ではない素の基準価額、純資産総額は円→億円換算。
+  - generic_csv: 汎用CSV。code,date,nav,aum_oku（日本語ヘッダー可、
+    code 列は省略可。省略時はそのファンドのデータとして扱う）。
+    aum_oku は億円単位・省略可。
 - 取得・検証に失敗したファンドは既存キャッシュを保持し、全体は止めない。
   結果は data/status.json に記録する（最終成功日時・ステータス・エラー概要）。
 - --input-csv CODE=path でローカルCSVを取り込める（手動更新・テスト用）。
+- --backfill-mufg-weekly は初回構築用。mufg_api 対象ファンドについて
+  設定日から直近まで週次（水曜日＋設定日）で基準日指定APIを取得する。
+  日次全期間取得はリクエスト数が過大になるため週次サンプリングとし、
+  以後の日次更新で直近分は日次に蓄積される。
 - --dry-run ではファイルを書き換えず、検証結果だけ表示する。
 
 使い方:
-  python3 scripts/update_data.py                # 設定済みURLから取得してマージ
+  python3 scripts/update_data.py                # 設定済み取得先から取得してマージ
   python3 scripts/update_data.py --dry-run      # 検証のみ
   python3 scripts/update_data.py --input-csv 0331418A=./nav.csv
+  python3 scripts/update_data.py --backfill-mufg-weekly  # 初回履歴構築（週次）
 """
 import argparse
 import csv
@@ -23,13 +34,16 @@ import io
 import json
 import os
 import sys
+import time
 import urllib.request
-from datetime import datetime, timezone, timedelta
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 JST = timezone(timedelta(hours=9))
 USER_AGENT = "sbi-nisa-fund-compare/1.0 (personal static site; daily NAV updater)"
+MUFG_API_BASE = "https://developer.am.mufg.jp"
 
 HEADER_ALIASES = {
     "code": ("code", "協会コード", "ファンドコード", "投信協会コード"),
@@ -81,16 +95,118 @@ def parse_csv_text(text, default_code=None):
     return out, invalid
 
 
-def fetch_url(url, timeout=30):
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=timeout) as res:
-        raw = res.read()
+def fetch_url(url, timeout=30, retries=2):
+    last_err = None
+    for attempt in range(retries + 1):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=timeout) as res:
+                raw = res.read()
+            break
+        except Exception as e:  # 一時的な失敗は少し待って再試行
+            last_err = e
+            if attempt < retries:
+                time.sleep(1.0 * (attempt + 1))
+    else:
+        raise last_err
     for enc in ("utf-8-sig", "cp932"):
         try:
             return raw.decode(enc)
         except UnicodeDecodeError:
             continue
     return raw.decode("utf-8", errors="replace")
+
+
+def parse_mufg_api_text(text, default_code=None):
+    """三菱UFJアセットマネジメント ファンド情報APIのJSONを検証して行リストを返す。
+
+    datasets[].nav は基準価額（円、分配金再投資ではない）、
+    datasets[].netassets は純資産総額（円）→ 億円に換算する。
+    休日等の基準日指定では datasets が空になるため、その場合は例外にする。
+    """
+    data = json.loads(text)
+    datasets = data.get("datasets") or []
+    if not datasets:
+        result = data.get("result") or {}
+        raise ValueError(
+            f"APIにデータがありません（status={result.get('status')}, "
+            f"errmsg={result.get('errmsg')}）")
+    out, invalid = [], 0
+    for ds in datasets:
+        try:
+            code = ds.get("association_fund_cd") or default_code
+            if default_code and code != default_code:
+                invalid += 1
+                continue
+            base = str(ds["base_date"])
+            d = datetime.strptime(base, "%Y%m%d").date()
+            nav = float(ds["nav"])
+            if nav <= 0:
+                raise ValueError("nav <= 0")
+            aum = None
+            if ds.get("netassets") is not None:
+                aum = round(float(ds["netassets"]) / 1e8, 4)  # 円 → 億円
+                if aum < 0:
+                    raise ValueError("aum < 0")
+            out.append({"code": code, "date": d.isoformat(), "nav": nav, "aum_oku": aum})
+        except (ValueError, KeyError, TypeError):
+            invalid += 1
+    if not out:
+        raise ValueError(f"有効なデータ行がありません（不正行 {invalid} 件）")
+    return out, invalid
+
+
+def weekly_backfill_dates(inception, end):
+    """設定日＋設定日以降の毎週水曜日（休日と重なりにくい曜日）の日付リスト。"""
+    dates = [inception]
+    # inception 以降で最初の水曜日（weekday: 月=0 ... 水=2）
+    offset = (2 - inception.weekday()) % 7
+    d = inception + timedelta(days=offset)
+    while d <= end:
+        if d != inception:
+            dates.append(d)
+        d += timedelta(days=7)
+    return dates
+
+
+def backfill_mufg_weekly(funds, end_date, workers=3):
+    """mufg_api 対象ファンドの週次履歴を取得する。
+
+    戻り値: (rows, skipped, errors)
+    休日等でデータが無い基準日は skipped として数え、エラーにはしない。
+    """
+    jobs = []
+    for fund in funds:
+        inception = date.fromisoformat(fund["inception_date"])
+        for d in weekly_backfill_dates(inception, end_date):
+            jobs.append((fund["code"], d))
+
+    def fetch_one(job):
+        code, d = job
+        url = (f"{MUFG_API_BASE}/fund_information_date/association_fund_cd/{code}"
+               f"/base_date/{d.strftime('%Y%m%d')}")
+        time.sleep(0.1)  # 取得間隔を空ける
+        text = fetch_url(url)
+        rows, _ = parse_mufg_api_text(text, default_code=code)
+        return rows
+
+    rows, skipped, errors = [], 0, []
+    done = 0
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = {pool.submit(fetch_one, job): job for job in jobs}
+        for fut, job in futures.items():
+            done += 1
+            try:
+                rows.extend(fut.result())
+            except ValueError:
+                skipped += 1  # 休日等で基準日のデータなし
+            except Exception as e:
+                errors.append({"code": job[0], "error": f"{job[1]}: {str(e)[:200]}"})
+            if done % 500 == 0:
+                print(f"[backfill] {done}/{len(jobs)} 件処理（取得 {len(rows)}行, "
+                      f"スキップ {skipped}, エラー {len(errors)}）")
+    print(f"[backfill] 完了: 取得 {len(rows)}行, スキップ {skipped}件, エラー {len(errors)}件")
+    return rows, skipped, errors
 
 
 def load_json(path, default):
@@ -137,6 +253,10 @@ def main(argv=None):
                     metavar="CODE=PATH", help="ローカルCSVを取り込む（複数可）")
     ap.add_argument("--dry-run", action="store_true", help="書き込まず検証のみ")
     ap.add_argument("--strict", action="store_true", help="エラーがあれば終了コード1")
+    ap.add_argument("--backfill-mufg-weekly", action="store_true",
+                    help="初回構築用: mufg_api対象ファンドの設定来週次履歴を取得する")
+    ap.add_argument("--workers", type=int, default=3,
+                    help="バックフィル時の並列数（既定3）")
     args = ap.parse_args(argv)
 
     master = load_json(args.master, None)
@@ -151,7 +271,7 @@ def main(argv=None):
 
     errors, fetched, changed_total = [], 0, 0
 
-    # 1) マスターに設定された公開CSV URLから取得
+    # 1) マスターに設定された取得先（API / 公開CSV URL）から取得
     for fund in master["funds"]:
         source = fund.get("data_source") or {}
         url = source.get("url")
@@ -159,7 +279,10 @@ def main(argv=None):
             continue
         try:
             text = fetch_url(url)
-            rows, invalid = parse_csv_text(text, default_code=fund["code"])
+            if source.get("format") == "mufg_api":
+                rows, invalid = parse_mufg_api_text(text, default_code=fund["code"])
+            else:
+                rows, invalid = parse_csv_text(text, default_code=fund["code"])
             rows = [r for r in rows if r["code"] in known_codes]
             changed_total += merge_rows(series, rows)
             fetched += 1
@@ -167,6 +290,21 @@ def main(argv=None):
         except Exception as e:  # 失敗しても既存キャッシュを保持して継続
             errors.append({"code": fund["code"], "error": str(e)[:300]})
             print(f"[error] {fund['code']}: {e}", file=sys.stderr)
+
+    # 1b) 初回構築用バックフィル（週次）
+    if args.backfill_mufg_weekly:
+        mufg_funds = [f for f in master["funds"]
+                      if (f.get("data_source") or {}).get("format") == "mufg_api"]
+        if mufg_funds:
+            try:
+                rows, _skipped, bf_errors = backfill_mufg_weekly(
+                    mufg_funds, datetime.now(JST).date(), workers=args.workers)
+                rows = [r for r in rows if r["code"] in known_codes]
+                changed_total += merge_rows(series, rows)
+                errors.extend(bf_errors[:20])  # status.json が膨らまないよう上限
+            except Exception as e:
+                errors.append({"code": None, "error": f"backfill: {str(e)[:300]}"})
+                print(f"[error] backfill: {e}", file=sys.stderr)
 
     # 2) ローカルCSV取込
     for spec in args.input_csv:
@@ -189,6 +327,8 @@ def main(argv=None):
             print(f"[error] CSV取込 {code}: {e}", file=sys.stderr)
 
     has_real_data = any(series.get(c) for c in known_codes)
+    funds_with_data = sum(1 for c in known_codes if series.get(c))
+    coverage = f"履歴あり {funds_with_data}/{len(known_codes)}ファンド"
     attempted = fetched + len(errors)
     if attempted == 0:
         status_name = "sample" if not has_real_data else "no_sources"
@@ -197,9 +337,9 @@ def main(argv=None):
     elif errors and fetched == 0:
         status_name, message = "error", "全ての取得に失敗しました。最後に成功したデータを表示しています。"
     elif errors:
-        status_name, message = "partial", f"一部ファンドの取得に失敗しました（{len(errors)}件）。失敗分は既存データを表示しています。"
+        status_name, message = "partial", f"一部ファンドの取得に失敗しました（{len(errors)}件）。失敗分は既存データを表示しています（{coverage}）。"
     else:
-        status_name, message = "ok", f"{fetched}件の取得先から更新しました（変更 {changed_total}行）。"
+        status_name, message = "ok", f"{fetched}件の取得先から更新しました（変更 {changed_total}行、{coverage}）。"
 
     status = {
         "dataset": "history.json" if has_real_data else "history_sample.json",
@@ -216,8 +356,16 @@ def main(argv=None):
         print("[dry-run] ファイルは書き換えていません")
     else:
         if has_real_data:
-            history["meta"] = {"is_sample": False, "updated_at": now_jst_iso(),
-                               "label": "実データ（公開CSV/手動CSV取込）"}
+            history["meta"] = {
+                "is_sample": False,
+                "updated_at": now_jst_iso(),
+                "label": "実データ（三菱UFJアセットマネジメント ファンド情報API／手動CSV取込）",
+                "source": "三菱UFJアセットマネジメント ファンド情報API（https://www.am.mufg.jp/tool/webapi/）",
+                "nav_type": "基準価額（分配金再投資ではない）",
+                "note": "履歴があるのはAPI対象の6ファンドのみ。過去分は週次サンプリング、"
+                        "日次更新開始後は日次で蓄積。他8ファンドは規約上の理由で履歴未収録"
+                        "（data/SOURCES.md参照）。",
+            }
             history["series"] = series
             atomic_write_json(args.history, history)
         atomic_write_json(args.status, status, indent=2)

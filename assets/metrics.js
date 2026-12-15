@@ -45,22 +45,31 @@
     return { cumulative, annualized, from: start.date, to: last.date };
   }
 
-  // 年率リスク（標準偏差）とシャープレシオ。直近 maxYears 年の日次リターンから算出。
+  // 年率リスク（標準偏差）とシャープレシオ。直近 maxYears 年のリターンから算出。
+  // 履歴の間隔（日次・週次・混在）に合わせて年率換算する:
+  // 観測数 ÷ 対象期間（年）＝ 1年あたりの観測回数として √換算する。
   function riskStats(rows, maxYears) {
     if (!rows || rows.length < 30) return null;
     const lastMs = parseDate(rows[rows.length - 1].date);
     const fromMs = shiftYears(lastMs, maxYears || 3);
     const rets = [];
+    let firstMs = null;
     for (let i = 1; i < rows.length; i++) {
       if (parseDate(rows[i].date) < fromMs) continue;
-      if (rows[i - 1].nav > 0 && rows[i].nav > 0) rets.push(Math.log(rows[i].nav / rows[i - 1].nav));
+      if (rows[i - 1].nav > 0 && rows[i].nav > 0) {
+        if (firstMs == null) firstMs = parseDate(rows[i - 1].date);
+        rets.push(Math.log(rows[i].nav / rows[i - 1].nav));
+      }
     }
-    if (rets.length < 60) return null;
+    if (rets.length < 24 || firstMs == null) return null;
+    const spanYears = (lastMs - firstMs) / (365.25 * 86400000);
+    if (!(spanYears >= 0.5)) return null;
+    const periodsPerYear = rets.length / spanYears;
     const mean = rets.reduce((a, b) => a + b, 0) / rets.length;
     const variance = rets.reduce((a, b) => a + (b - mean) ** 2, 0) / (rets.length - 1);
-    const sdDaily = Math.sqrt(variance);
-    const risk = sdDaily * Math.sqrt(252);
-    const sharpe = sdDaily > 0 ? (mean / sdDaily) * Math.sqrt(252) : null; // 無リスク金利0%前提
+    const sd = Math.sqrt(variance);
+    const risk = sd * Math.sqrt(periodsPerYear);
+    const sharpe = sd > 0 ? (mean / sd) * Math.sqrt(periodsPerYear) : null; // 無リスク金利0%前提
     return { risk, sharpe, observations: rets.length };
   }
 

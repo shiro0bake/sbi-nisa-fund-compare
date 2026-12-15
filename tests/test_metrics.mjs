@@ -24,6 +24,17 @@ const risk = M.riskStats(rows, 3);
 assert.ok(risk && risk.risk < 0.01, JSON.stringify(risk));
 assert.strictEqual(M.riskStats(rows.slice(0, 10), 3), null);
 
+// リスク: 週次履歴でも年率換算が間隔に合う（週次±1%交互 → 年率約7.2%）
+const weekly = [];
+let wnav = 10000;
+for (let i = 0; i <= 156; i++) {
+  const d = new Date(Date.UTC(2023, 0, 4) + i * 7 * 86400000);
+  weekly.push({ date: d.toISOString().slice(0, 10), nav: wnav, aum_oku: 100 });
+  wnav *= Math.exp(i % 2 === 0 ? 0.01 : -0.01);
+}
+const wrisk = M.riskStats(weekly, 3);
+assert.ok(wrisk && Math.abs(wrisk.risk - 0.01 * Math.sqrt(52)) < 0.01, JSON.stringify(wrisk));
+
 // 純資産増減
 const aum1y = M.aumChange(rows, 12);
 assert.ok(aum1y != null && Math.abs(aum1y - 0.2) < 0.02, String(aum1y));
