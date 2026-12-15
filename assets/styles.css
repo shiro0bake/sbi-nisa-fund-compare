@@ -1,0 +1,117 @@
+:root {
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --text: #1c2430;
+  --muted: #5b6675;
+  --border: #dde2ea;
+  --accent: #1756a9;
+  --accent-soft: #e8f0fa;
+  --warn-bg: #fff7e0;
+  --warn-border: #e3c766;
+  --good: #1c7a3f;
+  --bad: #b03a2e;
+  --highlight: #eef6ee;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+.site-header { background: linear-gradient(135deg, #123a6d, #1756a9); color: #fff; padding: 28px 0 20px; }
+.site-header h1 { margin: 0 0 8px; font-size: 1.6rem; line-height: 1.35; }
+.lead { margin: 0 0 14px; color: #d7e5f5; max-width: 760px; }
+.status-bar {
+  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35);
+  border-radius: 8px; padding: 8px 12px; font-size: .9rem;
+}
+.sample-banner {
+  margin-top: 10px; background: var(--warn-bg); color: #5c4a08;
+  border: 1px solid var(--warn-border); border-radius: 8px; padding: 10px 12px; font-size: .92rem;
+}
+main { padding: 20px 16px 90px; }
+h2 { font-size: 1.25rem; margin: 30px 0 12px; }
+h3 { font-size: 1rem; margin: 18px 0 8px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.controls { margin-bottom: 14px; }
+.control-row { display: flex; flex-wrap: wrap; gap: 14px; }
+.control-row label { display: flex; flex-direction: column; gap: 4px; font-size: .88rem; color: var(--muted); }
+.control-row label.grow { flex: 1 1 220px; }
+select, input[type="search"], input[type="number"], textarea {
+  font: inherit; color: var(--text); padding: 8px 10px;
+  border: 1px solid var(--border); border-radius: 8px; background: #fff;
+}
+.category-filter { border: 1px solid var(--border); border-radius: 8px; margin: 14px 0 0; padding: 10px 12px; }
+.category-filter legend { font-size: .88rem; color: var(--muted); padding: 0 6px; }
+#category-checkboxes, .sim-checkboxes { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+#category-checkboxes label, .sim-checkboxes label { display: inline-flex; align-items: center; gap: 6px; font-size: .92rem; }
+.hint { color: var(--muted); font-size: .86rem; }
+.no-margin { margin: 0; }
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; text-align: left; }
+thead th { background: #f0f3f8; font-size: .85rem; white-space: nowrap; }
+th .sub { font-weight: normal; color: var(--muted); font-size: .78rem; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+.fund-name { font-weight: 600; }
+.fund-meta { color: var(--muted); font-size: .8rem; }
+.category-badge {
+  display: inline-block; background: var(--accent-soft); color: var(--accent);
+  border-radius: 999px; padding: 1px 9px; font-size: .78rem; margin-left: 6px; white-space: nowrap;
+}
+.pos { color: var(--good); }
+.neg { color: var(--bad); }
+.muted { color: var(--muted); }
+.day-change { color: var(--muted); font-size: .85rem; }
+td.best { background: var(--highlight); font-weight: 600; }
+.empty { color: var(--muted); padding: 12px 4px; }
+.chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.period-buttons { display: inline-flex; gap: 4px; }
+.period-buttons button {
+  font: inherit; padding: 5px 12px; border: 1px solid var(--border);
+  background: #fff; border-radius: 999px; cursor: pointer;
+}
+.period-buttons button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.chart { width: 100%; overflow-x: auto; }
+.chart svg { display: block; min-width: 560px; width: 100%; height: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .86rem; margin-top: 8px; }
+.legend .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.tooltip {
+  position: fixed; z-index: 40; background: #1c2430; color: #fff; border-radius: 8px;
+  padding: 8px 11px; font-size: .85rem; pointer-events: none; max-width: 280px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.25);
+}
+.compare-tray {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 16px; z-index: 30;
+  background: #1c2430; color: #fff; border-radius: 999px; padding: 9px 10px 9px 18px;
+  display: flex; align-items: center; gap: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.3);
+  max-width: calc(100vw - 24px); font-size: .92rem;
+}
+.compare-tray button {
+  font: inherit; border: 0; border-radius: 999px; padding: 6px 14px; cursor: pointer;
+  background: var(--accent); color: #fff;
+}
+.compare-tray button#tray-clear { background: #3a4556; }
+.memo-item { border-bottom: 1px solid var(--border); padding: 12px 0; }
+.memo-item:last-child { border-bottom: 0; }
+.memo-item .fund-name { margin-bottom: 6px; }
+.memo-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.memo-fields label { display: flex; flex-direction: column; gap: 4px; font-size: .86rem; color: var(--muted); }
+.memo-saved { color: var(--good); font-size: .82rem; margin-left: 8px; }
+.method-list { margin: 0; padding-left: 1.2em; }
+.site-footer { border-top: 1px solid var(--border); color: var(--muted); padding: 18px 0 30px; font-size: .88rem; }
+.sp-only { display: none; }
+button.memo-toggle {
+  font: inherit; font-size: .85rem; padding: 4px 10px; border: 1px solid var(--border);
+  background: #fff; border-radius: 999px; cursor: pointer; white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .site-header h1 { font-size: 1.3rem; }
+  .sp-only { display: inline; }
+  .memo-fields { grid-template-columns: 1fr; }
+  .card { padding: 12px; }
+  th, td { padding: 8px 7px; }
+}

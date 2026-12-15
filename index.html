@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SBI証券 新NISAつみたて投資枠 ファンド比較</title>
+<meta name="description" content="月1,000〜3,000円の少額・長期積立向けに、SBI証券の新NISAつみたて投資枠ファンドをコスト・分散・純資産・中長期リスクリターンで比較する静的Webアプリ。">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <h1>SBI証券 新NISAつみたて投資枠<br class="sp-only"> ファンド比較</h1>
+    <p class="lead">月1,000〜3,000円の少額・長期積立のための定点観測ツール。短期の値動きではなく、コスト・分散・純資産の安定成長・中長期のリスクリターンで比べます。</p>
+    <div id="status-bar" class="status-bar" role="status">データを読み込み中…</div>
+    <div id="sample-banner" class="sample-banner" hidden>
+      ⚠ 現在表示している基準価額・純資産の履歴は<strong>サンプルデータ</strong>です（実データではありません）。ファンドの基本情報・信託報酬・投信マイレージ付与率は公開情報に基づきます。購入前に必ずSBI証券・運用会社の最新情報を確認してください。
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="list-heading">
+    <h2 id="list-heading">ファンド一覧</h2>
+    <div class="controls card">
+      <div class="control-row">
+        <label>並び順
+          <select id="sort-select">
+            <option value="effectiveCost" selected>実質コスト目安が低い順</option>
+            <option value="aum">純資産総額が大きい順</option>
+            <option value="trustFee">信託報酬が低い順</option>
+            <option value="sharpe">シャープレシオが高い順（3年）</option>
+            <option value="return3y">3年年率リターンが高い順</option>
+            <option value="risk">年率リスクが低い順（3年）</option>
+          </select>
+        </label>
+        <label>信託報酬の上限
+          <select id="fee-cap">
+            <option value="">上限なし</option>
+            <option value="0.08">0.08%以下</option>
+            <option value="0.10">0.10%以下</option>
+            <option value="0.12">0.12%以下</option>
+            <option value="0.15">0.15%以下</option>
+            <option value="0.20">0.20%以下</option>
+          </select>
+        </label>
+        <label class="grow">フリーワード検索
+          <input id="search-input" type="search" placeholder="ファンド名・運用会社・指数・コード">
+        </label>
+      </div>
+      <fieldset class="category-filter">
+        <legend>資産カテゴリ（複数選択可）</legend>
+        <div id="category-checkboxes"></div>
+      </fieldset>
+      <p class="hint">実質コスト目安 ＝ 信託報酬（年率・税込、投資対象ファンド費用を含む実質負担）− SBI投信マイレージ付与率（月間平均保有金額1,000万円未満）。ポイントの価値は利用方法により変わるため、あくまで目安です。</p>
+    </div>
+
+    <div class="table-scroll card">
+      <table id="fund-table">
+        <thead>
+          <tr>
+            <th scope="col">比較</th>
+            <th scope="col">ファンド</th>
+            <th scope="col" class="num">実質コスト目安<br><span class="sub">信託報酬 − マイレージ</span></th>
+            <th scope="col" class="num">純資産総額<br><span class="sub">1か月 / 1年増減</span></th>
+            <th scope="col" class="num">基準価額<br><span class="sub">前日比（参考）</span></th>
+            <th scope="col" class="num">年率リターン<br><span class="sub">1年 / 3年 / 5年</span></th>
+            <th scope="col" class="num">年率リスク<br><span class="sub">シャープレシオ（3年）</span></th>
+            <th scope="col">メモ</th>
+          </tr>
+        </thead>
+        <tbody id="fund-tbody"></tbody>
+      </table>
+      <p id="empty-message" class="empty" hidden>条件に合うファンドがありません。絞り込みを緩めてみてください。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="compare-heading" id="compare-section">
+    <h2 id="compare-heading">横並び詳細比較（最大5本）</h2>
+    <div class="card">
+      <div id="compare-empty" class="empty">一覧のチェックボックスで比較したいファンドを選んでください（最大5本）。</div>
+      <div id="compare-content" hidden>
+        <div class="table-scroll">
+          <table id="compare-table"></table>
+        </div>
+        <div class="chart-head">
+          <h3>正規化パフォーマンス（開始＝100）</h3>
+          <div class="period-buttons" role="group" aria-label="チャート期間">
+            <button type="button" data-period="6M">6M</button>
+            <button type="button" data-period="1Y">1Y</button>
+            <button type="button" data-period="3Y" class="active">3Y</button>
+            <button type="button" data-period="5Y">5Y</button>
+            <button type="button" data-period="ALL">全期間</button>
+          </div>
+        </div>
+        <div id="line-chart" class="chart"></div>
+        <div id="line-legend" class="legend"></div>
+        <p class="hint">分配金再投資を考慮しない基準価額ベースの推移です。過去の推移は将来の成果を示すものではありません。</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="scatter-heading">
+    <h2 id="scatter-heading">リスク・リターン散布図</h2>
+    <div class="card">
+      <div class="chart-head">
+        <p class="hint no-margin">横軸＝年率リスク（3年）、縦軸＝年率リターン、バブルの大きさ＝純資産総額、色＝資産カテゴリ。</p>
+        <div class="period-buttons" role="group" aria-label="散布図のリターン期間">
+          <button type="button" data-scatter-years="3" class="active">3年</button>
+          <button type="button" data-scatter-years="5">5年</button>
+        </div>
+      </div>
+      <div id="scatter-chart" class="chart"></div>
+      <div id="scatter-legend" class="legend"></div>
+      <div id="scatter-tooltip" class="tooltip" hidden></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="sim-heading">
+    <h2 id="sim-heading">少額積立コスト差シミュレーター</h2>
+    <div class="card">
+      <div class="control-row">
+        <label>毎月の積立額（円）
+          <input id="sim-monthly" type="number" min="1000" max="30000" step="500" value="2000">
+        </label>
+        <label>積立年数
+          <input id="sim-years" type="number" min="10" max="40" step="1" value="20">
+        </label>
+        <label>想定利回り（コスト控除前・年率%）
+          <input id="sim-return" type="number" min="-2" max="8" step="0.5" value="4">
+        </label>
+      </div>
+      <fieldset class="category-filter">
+        <legend>比較するファンド（2〜3本）</legend>
+        <div id="sim-checkboxes" class="sim-checkboxes"></div>
+      </fieldset>
+      <div class="table-scroll">
+        <table id="sim-table"></table>
+      </div>
+      <p class="hint">前提：毎月初に積立し、想定利回りが毎年一定で続くと仮定。実質コスト目安（信託報酬−マイレージ付与率）の分だけ利回りが下がります。ポイントは月平均残高×付与率で別途累計し、再投資しません。<strong>これはコスト差の影響を見るための試算であり、将来の運用成果を保証・予測するものではありません。</strong>実際の利回りは年ごとに大きく変動します。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="memo-heading" id="memo-section">
+    <h2 id="memo-heading">選定メモ（衝動的な乗り換え防止）</h2>
+    <div class="card">
+      <p class="hint">気になるファンドごとに「購入理由・保有ルール」を記録できます。メモはこのブラウザの localStorage にのみ保存され、外部へ送信されません。</p>
+      <div id="memo-list"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="import-heading">
+    <h2 id="import-heading">CSVインポート</h2>
+    <div class="card">
+      <p>基準価額・純資産総額の履歴をCSVで取り込めます。形式は <code>code,date,nav,aum_oku</code>（日本語ヘッダー「協会コード,日付,基準価額,純資産総額（億円）」も可）。取り込んだデータはこのブラウザ内でのみ既存履歴にマージされます。</p>
+      <p>
+        <input id="csv-file" type="file" accept=".csv,text/csv">
+        <a href="sample_import.csv" download>サンプルCSVをダウンロード</a>
+      </p>
+      <p id="import-message" class="hint" role="status"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="method-heading">
+    <h2 id="method-heading">指標の計算方法と注意</h2>
+    <div class="card">
+      <ul class="method-list">
+        <li>リターンは基準価額の変化から計算（分配金再投資は未考慮）。履歴が期間の9割に満たない場合は「—」と表示します。</li>
+        <li>年率リスクは直近3年の日次リターンの標準偏差×√252、シャープレシオは無リスク金利0%前提です。</li>
+        <li>純資産増減率には基準価額の変動も含まれるため、資金流入そのものではありません。</li>
+        <li>信託報酬・マイレージ付与率は改定される場合があります。出典と確認日は <code>data/SOURCES.md</code> を参照してください。</li>
+        <li>本アプリは情報整理のためのツールであり、投資助言や特定ファンドの推奨ではありません。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<div id="compare-tray" class="compare-tray" hidden>
+  <span id="tray-label"></span>
+  <button type="button" id="tray-go">比較を見る</button>
+  <button type="button" id="tray-clear">クリア</button>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>SBI証券 新NISAつみたて投資枠 ファンド比較（静的サイト版）。データ更新の仕組みと公開手順は README.md を参照してください。</p>
+  </div>
+</footer>
+
+<script src="assets/metrics.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

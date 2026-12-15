@@ -1,0 +1,9 @@
+{
+  "dataset": "history_sample.json",
+  "is_sample": true,
+  "last_success_at": "2026-12-15T07:00:00+09:00",
+  "last_attempt_at": "2026-12-15T07:00:00+09:00",
+  "status": "sample",
+  "message": "サンプルデータを表示中です。実データ取得先（funds_master.json の data_source.url）は未設定です。",
+  "errors": []
+}
