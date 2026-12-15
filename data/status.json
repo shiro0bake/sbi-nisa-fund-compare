@@ -2,8 +2,33 @@
   "dataset": "history.json",
   "is_sample": false,
   "last_success_at": "2026-12-15T21:48:31+09:00",
-  "last_attempt_at": "2026-12-15T21:48:31+09:00",
-  "status": "ok",
-  "message": "6件の取得先から更新しました（変更 0行、履歴あり 6/14ファンド）。",
-  "errors": []
+  "last_attempt_at": "2026-12-16T08:11:57+09:00",
+  "status": "error",
+  "message": "全ての取得に失敗しました。最後に成功したデータを表示しています。",
+  "errors": [
+    {
+      "code": "0331418A",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "code": "03311187",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "code": "03319172",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "code": "03317172",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "code": "0331C177",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "code": "03312175",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ]
 }
