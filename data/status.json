@@ -2,7 +2,7 @@
   "dataset": "history.json",
   "is_sample": false,
   "last_success_at": "2026-12-15T21:48:31+09:00",
-  "last_attempt_at": "2026-12-18T07:31:07+09:00",
+  "last_attempt_at": "2026-12-21T07:41:15+09:00",
   "status": "error",
   "message": "全ての取得に失敗しました。最後に成功したデータを表示しています。",
   "errors": [
